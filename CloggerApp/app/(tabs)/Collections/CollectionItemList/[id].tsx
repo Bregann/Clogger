@@ -13,6 +13,8 @@ export default function CollectionItemListScreen (): React.JSX.Element {
 
   const { data, isLoading, isError } = useCollectionItems(parseInt(id))
 
+  const matchesFilter = (text: string): boolean => text.toLowerCase().includes(searchQuery.trim().toLowerCase())
+
   return (
     <ScrollView contentContainerStyle={globalStyles.scrollContainer} keyboardShouldPersistTaps={'always'}>
       {data !== undefined && !isLoading &&
@@ -27,12 +29,15 @@ export default function CollectionItemListScreen (): React.JSX.Element {
               onChangeText={(e) => { setSearchQuery(e) }}
               value={searchQuery}
               elevation={2}
+              icon="magnify"
+              clearIcon="close"
+              role="searchbox"
             />
           </View>
           <View style={[globalStyles.rowContainer, { marginBottom: 20 }]}>
             <Button mode="contained" style={{ marginRight: 10 }} onPress={() => { router.push({ pathname: '/(tabs)/Collections/AddItem/[collectionId]', params: { collectionId: id } }) }}>Add Item</Button>
           </View>
-          {(searchQuery === '' ? data.collectionItems : data.collectionItems.filter(x => x.itemName === searchQuery || x.itemDescription === searchQuery))
+          {(searchQuery === '' ? data.collectionItems : data.collectionItems.filter(x => matchesFilter(x.itemName) || matchesFilter(x.itemDescription)))
           .map((item) => {
             return (
               <Pressable

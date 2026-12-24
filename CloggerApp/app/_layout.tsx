@@ -1,7 +1,8 @@
 import { AuthProvider, useAuth } from '@/context/authContext'
 import { Stack } from 'expo-router/stack'
 import { useEffect } from 'react'
-import { DefaultTheme, PaperProvider } from 'react-native-paper'
+import { PaperProvider } from 'react-native-paper'
+import { paperSettings, paperTheme } from '@/helpers/paperTheme'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ImagePickerProvider } from '@/context/imagePickerContext'
 import * as SplashScreen from 'expo-splash-screen'
@@ -11,16 +12,6 @@ import { useRouter } from 'expo-router'
 SplashScreen.preventAutoHideAsync()
 
 export default function RootLayout (): React.JSX.Element {
-  const theme = {
-    ...DefaultTheme,
-    colors: {
-      ...DefaultTheme.colors,
-      primary: '#01b6af',
-      accent: '#f1c40f',
-      secondary: '#f53f2a'
-    },
-  }
-
   const [loaded, error] = useFonts({
     Nunito_400Regular,
     Nunito_700Bold,
@@ -39,7 +30,7 @@ export default function RootLayout (): React.JSX.Element {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <ImagePickerProvider>
-          <PaperProvider theme={theme}>
+          <PaperProvider theme={paperTheme} settings={paperSettings}>
             <AuthStateWrapper />
           </PaperProvider>
         </ImagePickerProvider>

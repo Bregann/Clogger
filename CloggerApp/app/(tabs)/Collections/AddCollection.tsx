@@ -25,14 +25,15 @@ export default function AddEditCollection (): React.JSX.Element {
     }, [])
   )
 
-  const addNewCollection = async (): Promise<void> => {
+  const addNewCollection = (): void => {
     const dto = {
       collectionName,
       collectionDescription,
       customFieldNames
     }
 
-    await addCollectionMutation.mutateAsync(dto)
+    // mutate, not mutateAsync: a failure shows below the button rather than being an unhandled rejection
+    addCollectionMutation.mutate(dto)
   }
 
   return (
@@ -43,6 +44,7 @@ export default function AddEditCollection (): React.JSX.Element {
       <TextInput
         mode="outlined"
         label="Collection Name"
+        accessibilityLabel="Collection Name"
         style={addEditCollectionStyles.textInput}
         value={collectionName}
         onChangeText={(text) => { setCollectionName(text) }}
@@ -50,6 +52,7 @@ export default function AddEditCollection (): React.JSX.Element {
       <TextInput
         mode="outlined"
         label="Collection Description"
+        accessibilityLabel="Collection Description"
         style={addEditCollectionStyles.textInput}
         value={collectionDescription}
         onChangeText={(text) => { setCollectionDescription(text) }}
@@ -64,7 +67,10 @@ export default function AddEditCollection (): React.JSX.Element {
         <TextInput
           key={index}
           mode="outlined"
-          label={field} style={addEditCollectionStyles.textInput}
+          label={`Property ${index + 1}`}
+          accessibilityLabel={`Property ${index + 1}`}
+          style={addEditCollectionStyles.textInput}
+          value={field}
           onChangeText={(text) => {
             const updatedCustomFieldNames = customFieldNames.map((name, i) => {
               if (i === index) {
@@ -88,7 +94,7 @@ export default function AddEditCollection (): React.JSX.Element {
           collectionDescription === '' ||
           (customFieldNames.length > 0 && customFieldNames.find((field) => field === '') !== undefined)
         }
-        onPress={async () => { await addNewCollection() }}
+        onPress={addNewCollection}
         >
           Add Collection
       </Button>
