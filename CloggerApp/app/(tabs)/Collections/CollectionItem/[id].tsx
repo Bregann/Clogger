@@ -27,7 +27,7 @@ export default function CollectionItemListScreen (): React.JSX.Element {
           <Text style={globalStyles.headerText}>{data.itemName}</Text>
           {data.imageUrl !== null &&
             <View style={collectionItemStyles.pictureBox}>
-              <Image source={{ uri: data.imageUrl }} style={collectionItemStyles.pictureItem} contentFit="contain" />
+              <Image source={{ uri: data.imageUrl }} style={collectionItemStyles.pictureItem} contentFit="contain" accessibilityLabel={`Picture of ${data.itemName}`} />
             </View>
           }
           <Text style={collectionItemStyles.itemDetailsHeader}>Description</Text>

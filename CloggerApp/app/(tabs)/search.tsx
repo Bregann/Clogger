@@ -23,6 +23,9 @@ export default function HomeScreen (): React.JSX.Element {
         onChangeText={(e) => { setSearchQuery(e) }}
         value={searchQuery}
         elevation={2}
+        icon="magnify"
+        clearIcon="close"
+        role="searchbox"
       />
       <Button disabled={searchQuery === ''} mode="contained" onPress={() => { searchData.refetch() }}>Search</Button>
       {searchData.isLoading && <Text>Searching...</Text>}

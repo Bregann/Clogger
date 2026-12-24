@@ -8,7 +8,7 @@ interface GetCollectionsDto {
 interface Collection {
   id: number
   collectionName: string
-  collectionDescription: number
+  collectionDescription: string
   collectionItemCount: number
 }
 

@@ -42,6 +42,7 @@ export default function Index (): React.JSX.Element {
       <Text style={globalStyles.subheaderText}>The ultimate collection logging app</Text>
       <TextInput
         label={'Username'}
+        accessibilityLabel="Username"
         style={{ width: '80%', marginBottom: 20 }}
         mode="outlined"
         textContentType="username"
@@ -49,11 +50,18 @@ export default function Index (): React.JSX.Element {
       />
       <TextInput
         label={'Password'}
+        accessibilityLabel="Password"
         style={{ width: '80%' }}
         mode="outlined"
-        secureTextEntry={true}
+        secureTextEntry={secureTextEntry}
         onChangeText={(text) => { setPassword(text); setErrorMsg('') }}
-        right={<TextInput.Icon onPress={() => { setSecureTextEntry(!secureTextEntry) }} icon="eye" />}
+        right={
+          <TextInput.Icon
+            onPress={() => { setSecureTextEntry(!secureTextEntry) }}
+            icon={secureTextEntry ? 'eye' : 'eye-off'}
+            accessibilityLabel={secureTextEntry ? 'Show password' : 'Hide password'}
+          />
+        }
         passwordRules={'minlength: 8; required: lower; required: upper; required: digit;'}
       />
 

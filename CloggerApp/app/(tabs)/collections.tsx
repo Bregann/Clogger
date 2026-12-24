@@ -23,6 +23,9 @@ export default function CollectionsScreen (): React.JSX.Element {
           onChangeText={(e) => { setSearchQuery(e) }}
           value={searchQuery}
           elevation={2}
+          icon="magnify"
+          clearIcon="close"
+          role="searchbox"
         />
       </View>
       <Button style={collectionStyles.addCollectionButton} mode="contained" onPress={() => { router.push('/(tabs)/Collections/AddCollection') }}>Add New Collection</Button>
@@ -30,7 +33,7 @@ export default function CollectionsScreen (): React.JSX.Element {
       {isLoading && <Text>Loading collections...</Text>}
       {isError && <Text>An error occurred while fetching collections</Text>}
       {data !== undefined && !isLoading &&
-        (searchQuery === '' ? data.collections : data.collections.filter(x => x.collectionName === searchQuery)
+        (searchQuery === '' ? data.collections : data.collections.filter(x => x.collectionName.toLowerCase().includes(searchQuery.trim().toLowerCase()))
         ).map((collection) => {
           return (
             <Pressable

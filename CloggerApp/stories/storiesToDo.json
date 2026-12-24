@@ -1,0 +1,7 @@
+[
+  "(tabs)/Collections/AddItem/[collectionId].tsx",
+  "(tabs)/Collections/EditCollection/[id].tsx",
+  "(tabs)/Collections/EditItem/[id].tsx",
+  "(tabs)/settings.tsx",
+  "register.tsx"
+]
