@@ -72,6 +72,6 @@
   },
   "private": true,
   "overrides": {
-    "plist": "^5.0.1"
+    "plist": "^6.0.0"
   }
 }
