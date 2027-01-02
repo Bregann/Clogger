@@ -11,11 +11,13 @@ using Serilog;
 using System.Text;
 using Clogger.Api;
 
+// Sends the logs to Project Monitor once the settings, with its key, are loaded
+var projectMonitorSink = new ProjectMonitorSink();
+
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Async(x => x.File("/app/Logs/log.log", retainedFileCountLimit: 7, rollingInterval: RollingInterval.Day))
     .WriteTo.Console()
-    .Enrich.WithProperty("Application", "Clogger-Api" + (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development" ? "-Test" : ""))
-    .WriteTo.Seq("http://192.168.1.20:5341")
+    .WriteTo.Sink(projectMonitorSink, ProjectMonitorSink.Batching)
     .CreateLogger();
 
 Log.Information("Logger Setup");
@@ -108,6 +110,7 @@ using (var scope = app.Services.CreateScope())
 // Load the EnvironmentalSettings table (e.g. ProjectMonitorApiKey), like the other projects
 var environmentalSettingHelper = app.Services.GetRequiredService<IEnvironmentalSettingHelper>();
 await environmentalSettingHelper.LoadEnvironmentalSettings();
+projectMonitorSink.Start(environmentalSettingHelper);
 
 // Configure the HTTP request pipeline.
 
@@ -122,3 +125,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// Send what's left
+Log.CloseAndFlush();
